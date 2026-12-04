@@ -30,7 +30,7 @@ jobs:
           - architecture: ARM64
             rid: win-arm64
     steps:
-# Trigger port.167 source 9644eb57671337cfd76db8ed100c123f009b0490 from ClassWire/classwire-winui-for-schoology; this mirror stores workflow logs and artifacts only.
+# Trigger port.175 source c9f481349f3fea5e3ca3fb077b3ecc96177daff5 from ClassWire/classwire-winui-for-schoology; this mirror stores workflow logs and artifacts only.
       - name: Checkout private source
         uses: actions/checkout@v5
         with:
