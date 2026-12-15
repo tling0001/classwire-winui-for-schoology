@@ -247,13 +247,5 @@ jobs:
           else
             gh release create "$VERSION" --repo tling0001/classwire-winui-for-schoology --title "ClassWire $VERSION" --notes-file release-notes.md --target main
           fi
-          # Remove legacy aliases left by earlier release runs so the published
-          # release contains only ClassWire-branded downloadable assets.
-          legacy_assets="$(gh release view "$VERSION" --repo tling0001/classwire-winui-for-schoology --json assets --jq '.assets[] | select(.name | startswith("Schoology-")) | [.id, .name] | @tsv')"
-          while read -r asset_id asset_name; do
-            [[ -n "$asset_id" ]] || continue
-            gh api --method DELETE "repos/tling0001/classwire-winui-for-schoology/releases/assets/$asset_id"
-            echo "Removed legacy release asset: $asset_name"
-          done <<< "$legacy_assets"
           # Publish only the ClassWire-branded installer artifacts.
           gh release upload "$VERSION" --repo tling0001/classwire-winui-for-schoology "${installers[@]}" --clobber
